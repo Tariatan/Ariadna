@@ -26,7 +26,7 @@ internal sealed class EntryEditorModel : ObservableObject
         var id = actions.Store.FindId(kind, path);
         loaded = id < 0 ? null : actions.Store.GetDetails(kind, id);
         StoredId = id;
-        title = loaded?.Entry.Title ?? System.IO.Path.GetFileNameWithoutExtension(path);
+        title = loaded?.Entry.Title ?? GetDefaultTitle(path);
         originalTitle = loaded?.Entry.OriginalTitle ?? (kind == CatalogKind.Movie ? title : string.Empty);
         this.path = loaded?.Entry.Path ?? path;
         year = loaded?.Entry.Year > 0 ? loaded.Entry.Year.ToString(CultureInfo.InvariantCulture) : string.Empty;
@@ -41,6 +41,10 @@ internal sealed class EntryEditorModel : ObservableObject
         Previews = [.. Enumerable.Range(1, 4).Select(index => ReadImage(actions.Configuration.PreviewSuffix(index)))];
         Genres.CollectionChanged += (_, _) => Revision++;
     }
+
+    private static string GetDefaultTitle(string path) => Directory.Exists(path)
+        ? System.IO.Path.GetFileName(System.IO.Path.TrimEndingDirectorySeparator(path))
+        : System.IO.Path.GetFileNameWithoutExtension(path).TrimEnd('.');
 
     public CatalogKind Kind { get; }
     public CatalogTheme Theme => CatalogTheme.For(Kind);

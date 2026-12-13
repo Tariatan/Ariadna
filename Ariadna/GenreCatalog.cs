@@ -25,7 +25,7 @@ internal static class GenreCatalog
     internal static IReadOnlyCollection<string> Subgenres(string genre)
     {
         var values = genre.Contains("Languages", StringComparison.InvariantCultureIgnoreCase) ? LibraryLanguagesGenres : genre.Contains("Literature", StringComparison.InvariantCultureIgnoreCase) ? LibraryLiteratureGenres : genre.Contains("Programming", StringComparison.InvariantCultureIgnoreCase) ? LibraryProgrammingGenres : LibraryMiscGenres;
-        return values.Prepend(string.Empty).ToArray();
+        return [.. values.Prepend(string.Empty)];
     }
 
     private static readonly Dictionary<string, string> MovieGenreTranslations = new(StringComparer.OrdinalIgnoreCase)

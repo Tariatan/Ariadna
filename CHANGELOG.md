@@ -13,6 +13,12 @@ Versioning rule:
 
 ## Ariadna (formerly Ariadna.Wpf)
 
+### [5.2.1] - 2026-12-13
+
+#### Fixed
+
+- Preserve dots within Add Entry titles. Use the full folder name and remove the final extension and leftover trailing dots from file names.
+
 ### [5.2.0] - 2026-11-16
 
 #### Added

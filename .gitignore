@@ -3,6 +3,9 @@
 .dotnet/
 packages
 
+desktop.ini
+desktop*.ico
+
 *.DotSettings.user
 **/bin/
 **/obj/

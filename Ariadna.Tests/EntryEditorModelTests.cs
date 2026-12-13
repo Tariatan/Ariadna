@@ -9,6 +9,34 @@ namespace Ariadna.Tests;
 public sealed class EntryEditorModelTests
 {
     [TestMethod]
+    [DataRow("Dr. Sample.mkv", false, "Dr. Sample")]
+    [DataRow("Dr. Sample..mkv", false, "Dr. Sample")]
+    [DataRow("Dr. Sample", true, "Dr. Sample")]
+    [DataRow("Dr. Sample\\", true, "Dr. Sample")]
+    public async Task Constructor_DottedMediaName_PreservesInteriorDots(string name, bool isFolder, string expectedTitle) => await WpfThread.RunAsync(() =>
+    {
+        // Arrange
+        using var fixture = new CatalogFixture();
+        var path = Path.Combine(fixture.Root, name);
+        if (isFolder)
+        {
+            Directory.CreateDirectory(path);
+        }
+        else
+        {
+            File.WriteAllText(path, string.Empty);
+        }
+
+        // Act
+        var editor = new EntryEditorModel(fixture.Actions, CatalogKind.Movie, path);
+
+        // Assert
+        Assert.AreEqual(expectedTitle, editor.Title);
+        Assert.AreEqual(expectedTitle, editor.DisplayTitle);
+        return Task.CompletedTask;
+    });
+
+    [TestMethod]
     [DataRow(@"C:\Library\Programming\Book.pdf", CatalogKind.Library, true)]
     [DataRow("C:/Library/programming/Rust/Book.pdf", CatalogKind.Library, true)]
     [DataRow(@"C:\Library\Programming books\Book.pdf", CatalogKind.Library, false)]
